@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-school"></i>
+                <span>Admin Panel</span>
+            </div>
+            <ul class="sidebar-links">
+                <li><a href="#" class="active" onclick="handleSidebarClick('Dashboard')"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></a></li>
+                <li><a href="#" onclick="handleSidebarClick('Students')"><i class="fa-solid fa-users"></i><span>Students</span></a></li>
+                <li><a href="#" onclick="handleSidebarClick('Teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+                <li><a href="#" onclick="handleSidebarClick('Events')"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+                <li><a href="#" onclick="handleSidebarClick('Settings')"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+                <li class="logout-link"><a href="#" onclick="handleSidebarClick('Logout')"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Dashboard</h1>
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search students...">
+                </div>
+            </header>
+
+            <section class="analysis-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-users-line"></i></div>
+                    <div class="card-body">
+                        <h3>Total Students</h3>
+                        <p>1,250</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="card-body">
+                        <h3>Today's Attendance</h3>
+                        <p>92.5%</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-xmark"></i></div>
+                    <div class="card-body">
+                        <h3>Defaulters</h3>
+                        <p>18</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <div class="card-body">
+                        <h3>New Notices</h3>
+                        <p>3</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wrapper div for side-by-side layout -->
+<div class="analysis-container">
+
+  <!-- Pie Chart Analysis -->
+  <section class="analysis-chart-section">
+    <h2>Attendance Distribution</h2>
+    <canvas id="attendancePieChart" width="320" height="180"></canvas>
+  </section>
+
+  <!-- Bar Graph Analysis -->
+  <section class="analysis-bar-section">
+    <h2>Student Attendance Analysis</h2>
+    <canvas id="attendanceBarChart" width="400" height="220"></canvas>
+  </section>
+
+</div>
+
+
+            <section class="student-data-section">
+                <div class="tabs">
+                    <button class="tab-link active" onclick="openTab(event, 'StudentList'); handleTabClick('Student List')">Student List</button>
+                    <button class="tab-link" onclick="openTab(event, 'Attendance'); handleTabClick('Attendance')">Attendance</button>
+                    <button class="tab-link" onclick="openTab(event, 'Summary'); handleTabClick('Summary')">Summary</button>
+                    <button class="tab-link" onclick="openTab(event, 'Defaulter'); handleTabClick('Defaulter List')">Defaulter List</button>
+                    <button class="tab-link" onclick="openTab(event, 'ManualOverride'); handleTabClick('Manual Override')">Manual Override</button>
+                </div>
+
+                <div id="StudentList" class="tab-content" style="display: block;">
+                    <h2>All Students</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>101</td>
+                                <td>Aarav Sharma</td>
+                                <td>BSc PS</td>
+                                <td>+91 9876543210</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>102</td>
+                                <td>Diya Patel</td>
+                                <td>BSc MS</td>
+                                <td>+91 9876543211</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>103</td>
+                                <td>Rohan Singh</td>
+                                <td>BSc MS</td>
+                                <td>+91 9876543212</td>
+                                <td><span class="status inactive">Inactive</span></td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+
+                <div id="Attendance" class="tab-content">
+                    <h2>Today's Attendance (16 Sep 2025)</h2>
+                     <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>101</td>
+                                <td>Aarav Sharma</td>
+                                <td><span class="status present">Present</span></td>
+                                <td><button class="action-btn" onclick="handleActionClick('Mark Absent', '101')">Mark Absent</button></td>
+                            </tr>
+                            <tr>
+                                <td>102</td>
+                                <td>Diya Patel</td>
+                                <td><span class="status absent">Absent</span></td>
+                                <td><button class="action-btn" onclick="handleActionClick('Mark Present', '102')">Mark Present</button></td>
+                            </tr>
+                            <tr>
+                                <td>103</td>
+                                <td>Rohan Singh</td>
+                                <td><span class="status late">Late</span></td>
+                                <td><button class="action-btn" onclick="handleActionClick('Mark Absent', '103')">Mark Absent</button></td>
+                            </tr>
+                             </tbody>
+                    </table>
+                </div>
+
+                <div id="Summary" class="tab-content">
+                    <h2>Attendance Summary - September 2025</h2>
+                    <div class="summary-details">
+                        <p><strong>Total Working Days:</strong> 12</p>
+                        <p><strong>Overall Average Attendance:</strong> 89%</p>
+                        <p><strong>Highest Attendance (Class):</strong> 10-A (95%)</p>
+                        <p><strong>Lowest Attendance (Class):</strong> 9-C (81%)</p>
+                    </div>
+                </div>
+
+                <div id="Defaulter" class="tab-content">
+                    <h2>Attendance Defaulters (&lt; 75%)</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Attendance %</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>205</td>
+                                <td>Kabir Verma</td>
+                                <td>11-B</td>
+                                <td><span class="status warning">68%</span></td>
+                                <td><button class="action-btn warn" onclick="handleActionClick('Send Notice', '205')">Send Notice</button></td>
+                            </tr>
+                            <tr>
+                                <td>310</td>
+                                <td>Ananya Reddy</td>
+                                <td>12-A</td>
+                                <td><span class="status warning">71%</span></td>
+                                <td><button class="action-btn warn" onclick="handleActionClick('Send Notice', '310')">Send Notice</button></td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+
+                <div id="ManualOverride" class="tab-content">
+                    <h2>Manual Attendance Override</h2>
+                    <form class="override-form">
+                        <div class="form-group">
+                            <label for="student-id">Student Roll No:</label>
+                            <input type="text" id="student-id" placeholder="Enter Roll No.">
+                        </div>
+                        <div class="form-group">
+                            <label for="attendance-date">Date:</label>
+                            <input type="date" id="attendance-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-status">New Status:</label>
+                            <select id="new-status">
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                                <option value="Late">Late</option>
+                                <option value="Leave">On Leave</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                             <button type="submit" class="action-btn primary" onclick="handleActionClick('Update Attendance')">Update Attendance</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Pie chart for attendance analysis
+    document.addEventListener('DOMContentLoaded', function() {
+        var ctx = document.getElementById('attendancePieChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Present', 'Absent', 'Late', 'Early exit'],
+                datasets: [{
+                    data: [75, 15, 7, 3],
+                    backgroundColor: [
+                        '#28a745', // Present
+                        '#dc3545', // Absent
+                        '#ffc107', // Late
+                        '#17a2b8'  // Leave
+                    ],
+                }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Bar graph for student attendance analysis
+        var ctxBar = document.getElementById('attendanceBarChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Bsc MS', 'B.Com', 'BSc PS', 'BCA', 'BA'],
+                datasets: [{
+                    label: 'Attendance %',
+                    data: [96, 88, 72, 68, 71],
+                    backgroundColor: [
+                        '#28a745',
+                        '#007bff',
+                        '#ffc107',
+                        '#dc3545',
+                        '#fd7e14'
+                    ]
+                }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Attendance (%)'
+                        }
+                    }
+                }
+            }
+        });
+    });
+    </script>
+    <script>
+    function handleSidebarClick(section) {
+        console.log(section + ' sidebar link clicked');
+        // You can add navigation or modal logic here
+    }
+    function handleTabClick(tab) {
+        console.log(tab + ' tab clicked');
+    }
+    function handleActionClick(action, id) {
+        if (id) {
+            console.log(action + ' clicked for ID: ' + id);
+        } else {
+            console.log(action + ' clicked');
+        }
+    }
+    </script>
+</body>
+</html>

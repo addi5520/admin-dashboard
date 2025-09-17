@@ -1,0 +1,338 @@
+/* Ensure cursor pointer for all clickable admin panel elements */
+.sidebar-links li,
+.sidebar-links li a,
+.tab-link,
+.action-btn,
+.override-form button,
+.data-table tbody tr,
+.main-header .search-wrapper input[type="search"] {
+    cursor: pointer;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --bg-color: #f4f7fc;
+    --sidebar-bg: #1f2937;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --text-light: #f8f9fa;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.analysis-container {
+  display: flex;
+  justify-content: center;  /* horizontally center */
+  align-items: flex-start;  /* top align */
+  gap: 30px;                /* space between charts */
+  flex-wrap: wrap;          /* responsive wrap on small screens */
+}
+
+.analysis-container section {
+  background: #fff;         /* optional background */
+  padding: 10px;            /* optional padding */
+  border-radius: 8px;       /* optional rounded corners */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar / Navigation ===== */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.sidebar-header i {
+    margin-right: 15px;
+    font-size: 1.5rem;
+}
+
+.sidebar-links {
+    list-style-type: none;
+    flex-grow: 1;
+}
+
+.sidebar-links li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+.sidebar-links li a:hover,
+.sidebar-links li a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid var(--primary-color);
+    padding-left: 17px;
+}
+
+.sidebar-links li a i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.logout-link {
+    margin-top: auto;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 8px 15px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.search-wrapper input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    font-size: 1rem;
+}
+
+/* ===== Analysis Cards ===== */
+.analysis-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.card-body h3 {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.card-body p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* ===== Student Data Section (Tabs & Tables) ===== */
+.student-data-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.tab-link {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-link.active, .tab-link:hover {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.tab-content h2 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/* Table Styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table thead th {
+    background-color: var(--bg-color);
+    font-weight: 600;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Status Pills */
+.status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+.status.active, .status.present { background-color: #28a745; }
+.status.inactive, .status.absent { background-color: #dc3545; }
+.status.late { background-color: #ffc107; color: #333; }
+.status.warning { background-color: #fd7e14; }
+
+/* Action Buttons */
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+.action-btn:hover { background-color: #5a6268; }
+.action-btn.warn { background-color: #ffc107; color: #333; }
+.action-btn.warn:hover { background-color: #e0a800; }
+.action-btn.primary { background-color: var(--primary-color); }
+.action-btn.primary:hover { background-color: #0069d9; }
+
+/* Manual Override Form */
+.override-form .form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.override-form label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.override-form input, .override-form select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.override-form .action-btn {
+    width: fit-content;
+    padding: 10px 20px;
+}
+
+/* Summary Details */
+.summary-details p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #555;
+}
+.summary-details strong {
+    color: var(--text-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        align-items: center;
+    }
+    .sidebar-header {
+        display: none;
+    }
+    .sidebar-links {
+        display: flex;
+        flex-direction: row;
+    }
+    .sidebar-links li a span {
+        display: none; /* Hide text on mobile nav */
+    }
+    .sidebar-links li a i {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+    .logout-link {
+        margin-top: 0;
+        margin-left: auto;
+    }
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
